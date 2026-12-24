@@ -1,60 +1,180 @@
-/* =============== Kỹ năng =============== */
-.skills__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+.skills__container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 32px;
 }
 
-.skill-group {
-  padding: 28px;
+.skills__grid_container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
+    grid-template-rows: repeat(2, minmax(320px, auto));
+    gap: 12px;
 }
 
-.skill-group__title {
-  color: var(--text-strong);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  line-height: 1.3;
+.skills__grid_item_header div img {
+    width: 60px;
+    height: auto;
 }
 
-.skill-group__desc {
-  margin: 6px 0 20px;
-  color: var(--text-muted);
-  font-size: var(--fs-small);
+.skills__grid_item_header {
+    & div {
+        display: flex;
+        gap: 12px;
+    }
+
+    & h3 {
+        font-size: var(--h3-font-size);
+        line-height: var(--h3-line-height);
+        font-weight: 600;
+        text-transform: capitalize;
+        color: var(--text-strong);
+    }
+
+    & p {
+        margin-top: 12px;
+        color: var(--text-body);
+        max-width: 60ch;
+    }
 }
 
-.soft-skills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  margin-top: 24px;
-  font-size: var(--fs-small);
-}
+.skills__grid_item {
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    background-color: var(--surface);
+    padding: 2rem 2rem;
+    box-shadow: 0 24px 50px -36px rgba(2, 8, 23, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
-.soft-skills__label {
-  margin-right: 4px;
-  color: var(--text-muted);
-}
+    &:hover {
+        border-color: var(--border-strong);
+        box-shadow: 0 24px 50px -30px rgba(2, 8, 23, 0.95), 0 0 34px -16px var(--glow-cyan);
+    }
 
-.soft-skills li {
-  padding: 6px 14px;
-  border-radius: var(--r-full);
-  background: var(--surface-2);
-  color: var(--text-soft);
-}
+    &:nth-child(1) {
+        border: none;
+        background: url("../../assets/Let's Code.jpeg") center / cover no-repeat;
+    }
 
-@media (max-width: 1024px) {
-  .skills__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    &:nth-child(2) {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
 
-@media (max-width: 680px) {
-  .skills__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+        & .icons-list-wrapper {
+            overflow: hidden;
+            margin-top: 8px;
+            display: flex;
+            gap: 12px;
 
-  .skill-group {
-    padding: 22px;
-  }
+            &:nth-child(1)>.icons-list {
+                animation: move-left 30s linear infinite;
+            }
+
+            &:nth-child(2)>.icons-list {
+                animation: move-right 60s linear infinite;
+            }
+        }
+
+        & .icons-list {
+            display: flex;
+            min-width: 100%;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        & .icon-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.14em;
+            border-radius: 12px;
+            padding: 0.6em 0;
+            width: 12em;
+            font-weight: 700;
+            font-size: var(--caption-font-size);
+            text-transform: uppercase;
+
+            & img {
+                height: 2em;
+            }
+        }
+
+        & .icon-badges:nth-child(even) {
+            background: var(--main-gradient-color);
+            color: white;
+        }
+
+        & .icon-badges:nth-child(odd) {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid var(--border-soft);
+
+            & span {
+                background: linear-gradient(90deg, var(--p-400), var(--p-450));
+                color: transparent;
+                background-clip: text;
+            }
+        }
+    }
+
+    &:nth-child(3) {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: space-between;
+
+        .softSkills__container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .softSkills_badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            background-color: var(--surface-soft);
+            color: #c8d7ea;
+            font-weight: 600;
+            white-space: normal;
+            /* 🔥 fix bể */
+            text-align: center;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .softSkills_badge:hover {
+            border-color: var(--border-strong);
+            background-color: rgba(71, 185, 234, 0.08);
+        }
+
+        /* Thêm icon check vào bên trái mỗi badge */
+        & .softSkills_badge::before {
+            content: "";
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: url("../../assets/check-icon.svg") center / contain no-repeat;
+            /* Nếu đường dẫn check-icon.svg khác, sửa lại cho đúng */
+        }
+
+    }
+
+    &:nth-child(4) {
+        background: url("../../assets/anh1.jpeg") center / cover no-repeat;
+        border: none;
+
+        &:hover {
+            background-image: url("../../assets/anh2.jpeg");
+        }
+    }
 }

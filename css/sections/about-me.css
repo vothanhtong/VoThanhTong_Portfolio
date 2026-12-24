@@ -1,0 +1,119 @@
+.aboutMe__section {
+    margin: 140px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1660px;
+    position: relative;
+
+    & img {
+        position: absolute;
+        width: 300px;
+        height: auto;
+        filter: drop-shadow(0 20px 36px rgba(2, 8, 23, 0.55));
+    }
+
+    & img:nth-child(1) {
+        top: -90px;
+        left: 1%;
+        z-index: -10;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    & img:nth-child(2) {
+        bottom: -20%;
+        right: 0;
+        animation: float 7s 1s ease-in-out infinite;
+    }
+}
+
+/* Khi bấm "Giới thiệu": chừa chỗ cho navbar (72px) + phần tên lửa nhô lên
+   (90px + 20px lúc bay) để tên lửa không bị navbar che */
+#about {
+    scroll-margin-top: 230px;
+}
+
+@media (max-width: 768px) {
+    /* Màn hình nhỏ đã ẩn tên lửa → chỉ cần chừa chỗ cho navbar */
+    #about {
+        scroll-margin-top: 92px;
+    }
+}
+
+.aboutMe__container {
+    width: 70%;
+    padding: 3rem;
+    background: linear-gradient(155deg, rgba(20, 44, 78, 0.6), rgba(7, 17, 36, 0.92));
+    border: 1px solid var(--border-soft);
+    border-radius: 3rem;
+    box-shadow: 0 40px 90px -50px rgba(2, 8, 23, 0.95);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.aboutMe__content_container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(4, 12, 26, 0.38);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 3rem;
+    padding: 3rem 0;
+
+    & h1 {
+        color: var(--text-strong);
+    }
+
+    & p {
+        color: var(--text-body);
+        padding: 0 1rem;
+    }
+}
+
+.CTA {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 90%;
+
+    & a {
+        padding: 12px 12px;
+        width: 240px;
+        max-width: 80%;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+}
+
+.primaryButton {
+    color: white;
+    background: var(--main-gradient-color);
+    box-shadow: 0 10px 24px -12px var(--glow-indigo),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+    &:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 14px 30px -12px var(--glow-cyan),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+}
+
+.outlineButton {
+    border: 1px solid rgba(148, 197, 255, 0.35);
+    color: #cfe3f8;
+    background-color: rgba(255, 255, 255, 0.03);
+
+    &:hover {
+        border-color: var(--p-450);
+        color: #fff;
+        background-color: rgba(71, 185, 234, 0.1);
+        box-shadow: 0 10px 24px -16px var(--glow-cyan);
+    }
+}
