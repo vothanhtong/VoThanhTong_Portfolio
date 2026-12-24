@@ -1,102 +1,103 @@
-footer {
-    position: relative;
-    padding: 56px 0 40px;
-    font-size: var(--caption-font-size);
-    color: var(--text-muted);
-    text-align: center;
-    border-top: 1px solid transparent;
-    background:
-        radial-gradient(ellipse 60% 130% at 50% 0%, rgba(84, 191, 237, 0.09), transparent 72%) padding-box,
-        linear-gradient(var(--bg-deep), var(--bg-deep)) padding-box,
-        linear-gradient(
-                90deg,
-                rgba(84, 191, 237, 0) 0%,
-                rgba(84, 191, 237, 0.55) 32%,
-                rgba(99, 102, 241, 0.5) 68%,
-                rgba(84, 191, 237, 0) 100%
-            )
-            border-box;
-    max-width: none !important;
+/* =============== Liên hệ =============== */
+.contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
 }
 
-.footer__copyright {
-    margin-bottom: 18px;
-    color: var(--text-body);
-    font-size: 0.95rem;
-    letter-spacing: 0.2px;
+.contact-card__text {
+  flex: 1 1 460px;
+  min-width: 0;
 }
 
-.footer__social {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 8px;
+.contact-card__title {
+  margin-top: 10px;
+  color: var(--text-strong);
+  font-size: clamp(2rem, 4vw, 2.875rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.social-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 18px 9px 12px;
-    border: 1px solid var(--border-soft);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-body);
-    font-weight: 600;
-    text-decoration: none;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s;
+.contact-card__text p {
+  margin-top: 12px;
+  max-width: 52ch;
+  font-size: 1.0625rem;
 }
 
-.social-link img {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    filter: brightness(1.05);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-    transition: filter 0.2s;
+.contact-card__actions {
+  flex: 0 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.social-link__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+.contact-card__actions .btn--primary {
+  min-height: 54px;
 }
 
-.social-link__icon--github {
-    background: #f0f6fc;
-    color: #0d1117;
+.contact-card__email-short {
+  display: none;
 }
 
-.social-link__icon svg {
-    width: 16px;
-    height: 16px;
+.contact-card__socials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.social-link:hover {
-    color: #fff;
-    border-color: var(--border-strong);
-    background: rgba(84, 191, 237, 0.12);
-    transform: translateY(-1px);
+.contact-card__socials .btn {
+  min-height: 48px;
+  padding: 0 10px;
 }
 
-.social-link:hover img {
-    filter: brightness(1.2);
+@media (max-width: 520px) {
+  .contact-card__actions {
+    flex-basis: 100%;
+  }
+
+  .contact-card__email {
+    display: none;
+  }
+
+  .contact-card__email-short {
+    display: inline;
+  }
 }
 
-@media (max-width: 480px) {
-    footer {
-        padding: 44px 0 32px;
-    }
+/* =============== Footer =============== */
+.site-footer {
+  border-top: 1px solid #1a2440;
+  padding: 28px 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
 
-    .social-link {
-        padding: 8px 14px 8px 10px;
-        font-size: 0.85rem;
-    }
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.site-footer a {
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: var(--text-strong);
 }

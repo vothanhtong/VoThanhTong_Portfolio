@@ -1,0 +1,78 @@
+/* =============== Kinh nghiệm =============== */
+.experience__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.experience__content {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.timeline {
+  border-left: 1px solid var(--line-2);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 32px 28px;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.timeline__item--current::before {
+  background: var(--accent);
+}
+
+.timeline__meta {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+}
+
+.timeline__title {
+  margin: 4px 0 6px;
+  color: var(--text-strong);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.timeline__item p {
+  font-size: var(--fs-small);
+}
+
+.experience__photo {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.experience__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+}
+
+.experience__photo figcaption {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

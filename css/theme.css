@@ -1,218 +1,137 @@
-/* http://meyerweb.com/eric/tools/css/reset/ 
-   v2.0 | 20110126
-   License: none (public domain)
-*/
+/* =========================================================
+   THEME — "Navy Signal"
+   Nền tối gọn, một màu nhấn, chữ Be Vietnam Pro.
+   Đổi màu nhấn cho cả trang: sửa --accent và --accent-rgb.
+   ========================================================= */
 
-html,
-body,
-div,
-span,
-applet,
-object,
-iframe,
+:root {
+  /* Nền & bề mặt */
+  --bg: #0a1020;
+  --bg-alt: #0b1222;
+  --surface: #0e1627;
+  --surface-2: #121b30;
+  --surface-3: #15203a;
+
+  /* Viền */
+  --line: #1e2942;
+  --line-2: #26324d;
+  --line-3: #2a3654;
+  --line-strong: #33415f;
+
+  /* Chữ */
+  --text-strong: #eef3fa;
+  --text-soft: #c9d4e3;
+  --text: #a9b6c8;
+  --text-muted: #8391a7;
+
+  /* Màu nhấn */
+  --accent: #38bdf8;
+  --accent-rgb: 56, 189, 248;
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
+  --accent-line: rgba(var(--accent-rgb), 0.4);
+  --on-accent: #0a1020;
+  --highlight: #fbbf24;
+
+  /* Font */
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --fs-display: clamp(2.75rem, 6vw, 4.5rem); /* 44–72px */
+  --fs-h2: clamp(1.875rem, 3.2vw, 2.375rem); /* 30–38px */
+  --fs-h3: 1.25rem; /* 20px */
+  --fs-body: 1rem; /* 16px */
+  --fs-lead: 1.125rem; /* 18px */
+  --fs-small: 0.9375rem; /* 15px */
+  --fs-label: 0.8125rem; /* 13px */
+
+  /* Bo góc */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  /* Bố cục */
+  --container: 1200px;
+  --gutter: 24px;
+  --section-y: 88px;
+  --header-h: 72px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 18px;
+    --section-y: 64px;
+    --header-h: 64px;
+  }
+}
+
+/* =========================================================
+   RESET (tối giản)
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 h1,
 h2,
 h3,
 h4,
-h5,
-h6,
-p,
-blockquote,
-pre,
-a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
-em,
-img,
-ins,
-kbd,
-q,
-s,
-samp,
-small,
-strike,
-strong,
-sub,
-sup,
-tt,
-var,
-b,
-u,
-i,
-center,
-dl,
-dt,
-dd,
-ol,
-ul,
-li,
-fieldset,
-form,
-label,
-legend,
-table,
-caption,
-tbody,
-tfoot,
-thead,
-tr,
-th,
-td,
-article,
-aside,
-canvas,
-details,
-embed,
-figure,
-figcaption,
-footer,
-header,
-hgroup,
-menu,
-nav,
-output,
-ruby,
-section,
-summary,
-time,
-mark,
-audio,
-video {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 100%;
-  font: inherit;
-  vertical-align: baseline;
-}
-
-/* HTML5 display-role reset for older browsers */
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-menu,
-nav,
-section {
-  display: block;
-}
-
-ol,
-ul {
-  list-style: none;
-}
-
-blockquote,
-q {
-  quotes: none;
-}
-
-blockquote:before,
-blockquote:after,
-q:before,
-q:after {
-  content: "";
-  content: none;
-}
-
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-/******************
-     THEME 
-*******************/
-:root {
-  /*=============== 
-        COLORS 
-    =================*/
-  /* Primary colors */
-  --p-20: hsl(213, 100%, 98%);
-  --p-50: hsl(215, 100%, 97%);
-  --p-100: hsl(215, 100%, 94%);
-  --p-200: hsl(216, 93%, 89%);
-  --p-300: hsl(219, 91%, 82%);
-  --p-400: hsl(224, 86%, 74%);
-  --p-450: hsl(198, 81%, 63%);
-  --p-500: hsl(228, 81%, 63%);
-  --p-500-code: 228, 81%, 63%;
-  --p-600: hsl(233, 73%, 59%);
-  --p-600-code: 233, 73%, 59%;
-  --p-700: hsl(234, 56%, 51%);
-  --p-700-code: 234, 56%, 51%;
-  --p-800: hsl(233, 53%, 41%);
-  --p-900: hsl(231, 46%, 34%);
-  --p-900-code: 231, 46%, 34%;
-  --p-950: hsl(233, 45%, 20%);
-  --p-950-code: 233, 45%, 20%;
-
-  /* Neutrals */
-  --n-50: hsl(210, 14%, 97%);
-  --n-500: hsl(215, 16%, 47%);
-  --n-600: hsl(215, 16%, 35%);
-  --foreground-color: hsl(0, 0%, 100%);
-
-  /* Dark surfaces */
-  --bg-base: #061024;
-  --bg-deep: #040b18;
-  --surface: rgba(13, 28, 52, 0.75);
-  --surface-strong: rgba(15, 33, 60, 0.92);
-  --surface-soft: rgba(255, 255, 255, 0.045);
-  --border-soft: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 197, 255, 0.32);
-  --text-strong: #f2f7ff;
-  --text-body: #aebdd2;
-  --text-muted: #8296b0;
-  --glow-cyan: rgba(71, 185, 234, 0.28);
-  --glow-indigo: rgba(99, 102, 241, 0.24);
-
-  /* Gradients */
-  --main-gradient-color: linear-gradient(to right, var(--p-450), var(--p-500));
-  --gradient-color: linear-gradient(var(--foreground-color) 10%, var(--p-100));
-
-  /*================================= 
-        FONTS -  Sử dụng Scale 1.125
-    =================================*/
-  /* 32px */
-  --h1-font-size: 2rem;
-  /* 36px */
-  --h1-line-height: 2.25rem;
-
-  /* 26px */
-  --h2-font-size: 1.6rem;
-  /* 32px */
-  --h2-line-height: 2rem;
-
-  /* 20px */
-  --h3-font-size: 1.266rem;
-  /* 24px */
-  --h3-line-height: 1.5rem;
-
-  /* 18px */
-  --h4-font-size: 1.125rem;
-  /* 16px */
-  --h4-line-height: 1.5rem;
-
-  /* 16px */
-  --p-font-size: 1rem;
-  /* 24px */
-  --p-line-height: 1.5rem;
-
-  --p-letter-spacing: 0.025rem;
-
-  /* 12px */
-  --caption-font-size: 0.875rem;
-  /* 16px */
-  --caption-line-height: 1rem;
+p {
+  overflow-wrap: break-word;
 }
