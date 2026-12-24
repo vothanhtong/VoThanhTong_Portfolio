@@ -40,15 +40,20 @@
     }
 }
 
+/* Khung giới thiệu rộng bằng nội dung các mục khác (theo .container) */
+.aboutMe__wrap {
+    width: 100%;
+}
+
+/* Bỏ backdrop-filter: làm mờ trên nền hạt đang chuyển động khiến cuộn bị giật.
+   Tăng độ đậm nền để nhìn vẫn như cũ. */
 .aboutMe__container {
-    width: 70%;
+    width: 100%;
     padding: 3rem;
-    background: linear-gradient(155deg, rgba(20, 44, 78, 0.6), rgba(7, 17, 36, 0.92));
+    background: linear-gradient(155deg, rgba(20, 44, 78, 0.86), rgba(7, 17, 36, 0.95));
     border: 1px solid var(--border-soft);
     border-radius: 3rem;
     box-shadow: 0 40px 90px -50px rgba(2, 8, 23, 0.95);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
 }
 
 .aboutMe__content_container {
@@ -88,7 +93,6 @@
         cursor: pointer;
         text-align: center;
         font-weight: 600;
-        transition: all 0.3s ease;
     }
 }
 

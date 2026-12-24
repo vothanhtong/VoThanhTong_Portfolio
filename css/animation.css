@@ -66,6 +66,10 @@
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Chỉ gợi ý tăng tốc cho mục chưa hiện, tránh giữ layer GPU lớn cho cả trang */
+.reveal-section:not(.is-visible) {
     will-change: opacity, transform;
 }
 
@@ -82,7 +86,10 @@
 .btn-cert-secondary {
     position: relative;
     overflow: hidden;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Đổi màu nền/viền/chữ cũng chuyển mượt, không bị "giật" khi rê chuột */
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease,
+        color 0.25s ease, filter 0.25s ease;
 }
 
 .primaryButton:active,

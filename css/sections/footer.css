@@ -45,8 +45,6 @@ footer {
     color: var(--text-body);
     font-weight: 600;
     text-decoration: none;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
     transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 

@@ -42,11 +42,9 @@
     overflow: hidden;
     border: 1px solid var(--border-soft);
     border-radius: 24px;
-    background-color: var(--surface);
+    background-color: var(--surface-card);
     padding: 2rem 2rem;
     box-shadow: 0 24px 50px -36px rgba(2, 8, 23, 0.9);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
     &:hover {
